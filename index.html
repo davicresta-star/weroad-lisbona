@@ -604,6 +604,7 @@ const I = {
   id: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h3"/>',
   chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>',
+  van: '<path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
   route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
   arrow: '<path d="M9 18l6-6-6-6"/>',
@@ -1207,37 +1208,15 @@ const DAYS = [
       ["glass", "Aperitivo", "Aperitivo tipico con Ginjinha", ["Locale storico del centro", "Organizzato dal coordinatore"]],
       ["moon", "Sera", "Street food e prima notte", ["Time Out Market", "Bairro Alto", "Rooftop TOPO"], "Nel Bairro Alto, Rua da Atalaia ha i localini più economici: quelli che consigliano i lisboeti."],
     ] },
-  { badge: "Giorno 2 · Gio 31", title: "Tre modi di vivere il 31", short: "3 opzioni e Capodanno", scene: sceneSintraDay,
-    mood: "Il 31 palazzi e monumenti sono chiusi: per il giorno ci sono tre opzioni, poi tutti insieme per il Fado e la mezzanotte.",
+  { theme: "sintra", badge: "Giorno 2 · Gio 31", title: "Cascais, Cabo da Roca e Sintra", short: "Costa, Sintra e Capodanno", scene: sceneSintraDay,
+    mood: "Una mattinata in van con la guida: Cascais, Cabo da Roca e Sintra per pranzo. La sera Fado, cenone e mezzanotte in piazza.",
     post: ["A mezzanotte", "Fuochi d'artificio sul Tago dal Terreiro do Paço"],
-    options: [
-      { theme: "sintra", label: "Sintra e oceano", title: "Sintra da fuori, poi l'oceano",
-        mood: "Un'ora e mezza nel paese di Sintra, poi Cabo da Roca e Cascais. La giornata più ricca, ma con più spostamenti.",
-        steps: [
-          ["castle", "Mattina presto", "Vila de Sintra", ["Centro storico", "Travesseiros e queijadas", "Regaleira e Pena da fuori"], "Il 31 Pena e Regaleira sono chiuse: niente biglietti, solo passeggiata e vista.", "Treno dalla stazione del Rossio, circa 40 minuti. Partenza verso le 8:30."],
-          ["waves", "Tarda mattina", "Cabo da Roca", ["Il punto più a ovest d'Europa"], "", "Uber o Bolt dal centro di Sintra, circa 20 minuti. Ci dividiamo in 3–4 auto da 4–6 persone: una persona chiama per tutta l'auto. Conviene provare anche Bolt, spesso si trova prima."],
-          ["fork", "Pranzo", "Cascais", ["Pranzo libero"], "", "Bus 1624 da Cabo da Roca a Cascais, circa 30 minuti, passa ogni mezz'ora. Se l'orario non coincide, di nuovo Uber o Bolt: a Cabo da Roca può servire un po' di attesa."],
-          ["shirt", "Pomeriggio", "Rientro e pausa", ["In hotel verso le 17", "Doccia e outfit della serata"], "", "Treno da Cascais a Cais do Sodré, lungo la costa. Il 31 la linea viaggia con l'orario normale, i lavori sono sospesi per le feste."],
-        ] },
-      { theme: "ocean", label: "Solo oceano", title: "Cascais e la costa atlantica",
-        mood: "Niente Sintra: treno lungo il mare, Cascais, la Boca do Inferno e Cabo da Roca. Meno spostamenti e più tempo per riposare prima della notte.",
-        steps: [
-          ["waves", "Mattina", "Cascais e Boca do Inferno", ["Centro di Cascais", "Boca do Inferno", "Passeggiata sul mare"], "", "Treno da Cais do Sodré a Cascais, lungo la costa. Il 31 la linea viaggia con l'orario normale."],
-          ["fork", "Pranzo", "Cascais", ["Pranzo libero"]],
-          ["castle", "Primo pomeriggio", "Cabo da Roca", ["Il punto più a ovest d'Europa"], "", "Uber o Bolt da Cascais, circa 15–20 minuti, in 3–4 auto. Per tornare: bus 1624 per Cascais, ogni mezz'ora, oppure di nuovo Uber o Bolt."],
-          ["shirt", "Pomeriggio", "Rientro e pausa", ["In hotel verso le 17", "Doccia e outfit della serata"], "", "Treno da Cascais a Cais do Sodré."],
-        ] },
-      { theme: "lisbon", label: "Lisbona", title: "Una Lisbona diversa",
-        mood: "Si resta in città: un grande museo, la libreria più antica del mondo, pranzo al Time Out Market e il lungofiume di Belém.",
-        steps: [
-          ["landmark", "Mattina", "Museo Calouste Gulbenkian", ["Arte dall'antichità al Novecento", "Giardino Gulbenkian"], "Riaperto a luglio 2026 dopo i restauri. Il 31 è aperto dalle 10 alle 18.", "Metro fino a São Sebastião."],
-          ["book", "Tarda mattina", "Chiado e Livraria Bertrand", ["La libreria più antica del mondo, dal 1732", "Café A Brasileira"], "", "Metro fino a Baixa-Chiado."],
-          ["fork", "Pranzo", "Time Out Market", ["Il mercato con i banchi dei migliori chef di Lisbona", "Pranzo libero"], "Il 31 chiude prima del solito, nel tardo pomeriggio: a pranzo nessun problema.", "A piedi dal Chiado fino a Cais do Sodré, circa 10 minuti."],
-          ["waves", "Primo pomeriggio", "Lungo il Tago fino al MAAT", ["Passeggiata sul tetto del MAAT, gratuita", "Vista sul Ponte 25 de Abril"], "", "Tram 15E da Cais do Sodré, oppure treno fino a Belém."],
-          ["shirt", "Pomeriggio", "Rientro e pausa", ["In hotel verso le 17", "Doccia e outfit della serata"]],
-        ] },
-    ],
     steps: [
+      ["van", "Mattina", "Partenza da Lisbona", ["Van per il gruppo", "Guida per tutta la mattina"], "Orario e punto di ritrovo li confermo nel gruppo."],
+      ["waves", "Prima tappa", "Cascais", ["Centro storico", "Passeggiata sul mare"], "", "In van lungo la costa."],
+      ["waves", "Seconda tappa", "Cabo da Roca", ["Il punto più a ovest d'Europa", "Faro e scogliere"], "", "In van, circa 20 minuti da Cascais."],
+      ["castle", "Tappa finale e pranzo", "Sintra", ["Centro storico", "Pena e Regaleira da fuori", "Pranzo libero", "Travesseiros e queijadas"], "Il 31 Pena, Regaleira e Castelo dos Mouros sono chiusi: li vediamo da fuori, con la guida che ci racconta la loro storia.", "In van da Cabo da Roca, circa 30 minuti."],
+      ["shirt", "Pomeriggio", "Rientro e pausa", ["In hotel verso le 17", "Doccia e outfit della serata"]],
       ["music", "Ore 18:00", "Spettacolo di Fado", ["Incluso", "Circa un'ora"], "Durante il Fado si resta in silenzio: è il modo di rispettare gli artisti."],
       ["glass", "Ore 19:00 circa", "Drink e aperitivo", ["Tutti insieme in centro"]],
       ["cake", "Ore 21:00", "Cenone alla Taberna da Baixa", ["In Baixa, vicino alla piazza", "Non incluso nella quota"]],
@@ -1408,7 +1387,7 @@ $("#air").innerHTML = [
 
 /* ---------- Soldi ---------- */
 const li = a => a.map(x => `<li>${x}</li>`).join("");
-$("#cassa").innerHTML = li(["Trasporti locali, anche Uber e Bolt", "Transfer per Sintra e la costa", "Eventuale guida a Sintra", "Eventuale tassa di soggiorno", "Quota del coordinatore", "Attività decise insieme"]);
+$("#cassa").innerHTML = li(["Trasporti locali, anche Uber e Bolt", "Van e guida per la mattina del 31", "Eventuale tassa di soggiorno", "Quota del coordinatore", "Attività decise insieme"]);
 $("#incl").innerHTML = [
   ["hotel", "2 notti in camera multipla", "Con bagno privato, ad uso esclusivo dei partecipanti.", "Notti del 30 e del 31"],
   ["music", "Spettacolo di Fado", "Nel cuore di Lisbona: la musica che racconta la città.", "Giorno 2, ore 18"],
