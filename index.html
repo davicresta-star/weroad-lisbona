@@ -314,7 +314,7 @@ td{padding:11px 18px;border-top:1px solid var(--line)}
 .sc .cost{display:inline-flex;margin-top:12px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2)}
 .sc .bd{padding:18px 22px 22px;display:grid;gap:14px;flex:1;align-content:start}
 .sc ol{list-style:none;display:grid;gap:8px}
-.sc ol li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;font-size:14.5px}
+.sc ol li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14.5px}
 .sc ol .h{font-weight:800;color:#5B6275;font-variant-numeric:tabular-nums}
 .pc{display:grid;gap:6px;font-size:14px;color:#3B4152}
 .pc div{display:flex;gap:8px;align-items:flex-start}
@@ -327,7 +327,7 @@ td{padding:11px 18px;border-top:1px solid var(--line)}
 <section class="nye" id="capodanno" aria-labelledby="nye-h">
   <div class="sky" id="sky"></div>
   <div class="wrap">
-    <div class="head"><div><div class="kick">Giovedì 31 dicembre</div><h2 id="nye-h">Capodanno a Lisbona</h2><p>Fado, aperitivo, cenone in Baixa e poi tutti in piazza per la mezzanotte. Per chi vuole fare tardi, c'è anche la festa al chiuso.</p></div></div>
+    <div class="head"><div><div class="kick">Giovedì 31 dicembre</div><h2 id="nye-h">Capodanno a Lisbona</h2><p>Fado, Ginjinha, cenone in Baixa e poi tutti in piazza per la mezzanotte. Per chi vuole fare tardi, c'è anche la festa al chiuso.</p></div></div>
     <div class="night">
       <div class="prog">
         <h3>La festa al Terreiro do Paço</h3>
@@ -1198,15 +1198,16 @@ const sceneSintra = `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="
 const sceneAlfama = (() => { const r = rnd(3); return `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#BFD7F2"/><circle cx="60" cy="40" r="18" fill="#FFF1C4"/>${houses(r, -10, 330, 150, x => 40 + Math.sin(x / 70) * 16, 24, 50, ["#FFF4E2", "#F7D774", "#F0A9A0", "#9EC1E6", "#FFFFFF"], ["#C8553D", "#B9472F"]).replace(/width="5" height="8"/g, 'width="3" height="5"')}<rect y="138" width="320" height="22" fill="#5A5163"/><g transform="translate(150 104)"><rect width="96" height="40" rx="9" fill="#FFC42E"/><rect y="28" width="96" height="12" fill="#F2F2EE"/><g fill="#3B5A86"><rect x="8" y="7" width="18" height="16" rx="3"/><rect x="30" y="7" width="18" height="16" rx="3"/><rect x="52" y="7" width="18" height="16" rx="3"/><rect x="74" y="7" width="14" height="16" rx="3"/></g><circle cx="20" cy="42" r="5" fill="#2A2533"/><circle cx="76" cy="42" r="5" fill="#2A2533"/><path d="M48 0l14-16" stroke="#3B3446" stroke-width="2"/></g></svg>`; })();
 
 const DAYS = [
-  { theme: "city", badge: "Giorno 1 · Mer 30", title: "Benvenuti a Lisbona", short: "Arrivi e aperitivo", scene: sceneAlfama,
-    mood: "Si atterra, si lascia lo zaino e alle 17 ci ritroviamo tutti: tramonto, aperitivo e prima notte a Lisbona.",
-    post: ["Il primo brindisi", "Aperitivo con Ginjinha in un locale storico del centro"],
+  { theme: "city", badge: "Giorno 1 · Mer 30", title: "Benvenuti a Lisbona", short: "Tram 28 e prima cena", scene: sceneAlfama,
+    mood: "Si atterra, si lascia lo zaino e ci ritroviamo in hotel. Poi il tram 28 tra i vicoli illuminati, un aperitivo con vista e la prima cena insieme.",
+    post: ["Il primo brindisi", "Aperitivo su un rooftop con vista sulla città"],
     steps: [
-      ["plane", "Mattina e primo pomeriggio", "Arrivi e check-in", ["Tempo libero per chi arriva presto"], "Chi atterra presto può visitare in autonomia l'interno del Mosteiro dos Jerónimos e della Torre di Belém: oggi è l'unico giorno in cui sono aperti (ultimo ingresso alle 17, prima del ritrovo). Con il gruppo andremo a Belém l'1 gennaio, ma solo da fuori."],
-      ["users", "Ore 17:00", "Ritrovo e welcome meeting", ["Primo drink insieme", "Il viaggio in breve"]],
-      ["sun", "Tramonto", "Miradouro de Santa Catarina", ["Drink al Park Bar"]],
-      ["glass", "Aperitivo", "Aperitivo tipico con Ginjinha", ["Locale storico del centro", "Organizzato dal coordinatore"]],
-      ["moon", "Sera", "Street food e prima notte", ["Time Out Market", "Bairro Alto", "Rooftop TOPO"], "Nel Bairro Alto, Rua da Atalaia ha i localini più economici: quelli che consigliano i lisboeti."],
+      ["plane", "Prima del ritrovo", "Arrivi e check-in", ["Tempo libero per chi arriva presto"], "Chi atterra presto può visitare in autonomia l'interno del Mosteiro dos Jerónimos e della Torre di Belém: oggi è l'unico giorno in cui sono aperti. Con il gruppo andremo a Belém l'1 gennaio, ma solo da fuori."],
+      ["users", "Si parte", "Ritrovo in hotel", ["Ci presentiamo", "Già pronti per la serata"]],
+      ["tram", "Prima tappa", "Tram 28", ["Graça", "Alfama", "Sé", "Baixa"], "Saliamo in due gruppi. Se al capolinea c'è troppa coda, andiamo in metro e facciamo due passi nel Chiado.", "In metro fino a Martim Moniz, il capolinea."],
+      ["glass", "Aperitivo", "Aperitivo con vista", ["Lumi Rooftop", "São Pedro de Alcântara"], "Siamo all'aperto: portate una giacca.", "A piedi da Largo Camões, dove scendiamo dal tram."],
+      ["cake", "Cena", "Cena da Tapa Bucho", ["Tapas e piatti da condividere", "Bairro Alto"], "", "A piedi, è dietro l'angolo."],
+      ["moon", "Dopo cena", "Prima notte nel Bairro Alto", ["Per chi vuole restare fuori"], "Rua da Atalaia ha i localini più economici: quelli che consigliano i lisboeti."],
     ] },
   { theme: "sintra", badge: "Giorno 2 · Gio 31", title: "Cascais, Cabo da Roca e Sintra", short: "Costa, Sintra e Capodanno", scene: sceneSintraDay,
     mood: "Una mattinata in van con la guida: Cascais, Cabo da Roca e Sintra per pranzo. La sera Fado, cenone e mezzanotte in piazza.",
@@ -1217,18 +1218,20 @@ const DAYS = [
       ["waves", "Seconda tappa", "Cabo da Roca", ["Il punto più a ovest d'Europa", "Faro e scogliere"], "", "In van, circa 20 minuti da Cascais."],
       ["castle", "Tappa finale e pranzo", "Sintra", ["Centro storico", "Pena e Regaleira da fuori", "Pranzo libero", "Travesseiros e queijadas"], "Il 31 Pena, Regaleira e Castelo dos Mouros sono chiusi: li vediamo da fuori, con la guida che ci racconta la loro storia.", "In van da Cabo da Roca, circa 30 minuti."],
       ["shirt", "Pomeriggio", "Rientro e pausa", ["In hotel nel tardo pomeriggio", "Doccia e outfit della serata"], "", "In van da Sintra a Lisbona."],
-      ["music", "Ore 18:00", "Spettacolo di Fado", ["Incluso", "Circa un'ora"], "Durante il Fado si resta in silenzio: è il modo di rispettare gli artisti."],
-      ["glass", "Ore 19:00 circa", "Drink e aperitivo", ["Tutti insieme in centro"]],
-      ["cake", "Ore 21:00", "Cenone alla Taberna da Baixa", ["In Baixa, vicino alla piazza", "Non incluso nella quota"]],
+      ["music", "Prima della cena", "Spettacolo di Fado", ["Casa Lundum", "Alfama", "Incluso, con vino Porto", "Circa un'ora"], "Durante il Fado si resta in silenzio: è il modo di rispettare gli artisti."],
+      ["glass", "Aperitivo", "Aperitivo tipico con Ginjinha", ["Ginjinha da Sé", "Alfama", "Organizzato dal coordinatore"], "", "A piedi, a pochi minuti dal Fado."],
+      ["cake", "Cena", "Cenone alla Taberna da Baixa", ["In Baixa, vicino alla piazza", "Non incluso nella quota"], "", "A piedi, passando dalla Sé."],
       ["spark", "Mezzanotte", "Capodanno in piazza", ["Terreiro do Paço", "Droni e fuochi sul Tago"], "Dopo cena si va in piazza a piedi. Il programma della festa è più giù, nella sezione Capodanno."],
     ] },
-  { theme: "belem", badge: "Giorno 3 · Ven 1", title: "Belém, tram 28 e saluti", short: "Belém e tram 28", scene: sceneBelem,
-    mood: "Ultima mattina: i pastéis originali a Belém, il tram 28 tra i vicoli dell'Alfama e i saluti a mezzogiorno.",
+  { theme: "belem", badge: "Giorno 3 · Ven 1", title: "Belém, Alfama e saluti", short: "Belém e Alfama", scene: sceneBelem,
+    mood: "Ultima mattina: i pastéis originali a Belém, i vicoli dell'Alfama e i saluti davanti al Tago.",
     post: ["Il gran finale", "La degustazione di pastéis de nata originali, a Belém"],
     steps: [
-      ["cake", "Mattina", "Belém e degustazione di pastéis de nata", ["Pastéis de Belém", "Organizzata dal coordinatore", "Torre e Padrão da fuori", "Lungo il Tago"], "La ricetta originale è la stessa dal 1837. Di mattina presto la fila è più corta. L'1 gennaio Jerónimos e Torre sono chiusi: li vediamo da fuori."],
-      ["tram", "Tarda mattina", "Tram 28 e Alfama", ["Tram 15E fino a Praça do Comércio", "Tram 28", "Alfama", "Miradouro de Santa Luzia"]],
-      ["glass", "Ore 12:00", "Foto di gruppo e saluti", ["Praça do Comércio", "Vista su Ponte 25 de Abril e Cristo Rei"]],
+      ["bag", "Prima di uscire", "Check-out", ["Camere libere prima di partire per Belém"]],
+      ["cake", "Prima tappa", "Degustazione di pastéis de nata", ["Pastéis de Belém", "Organizzata dal coordinatore"], "La ricetta originale è la stessa dal 1837. Di mattina presto la fila è più corta.", "In Uber o Bolt dall'hotel."],
+      ["landmark", "Seconda tappa", "Passeggiata a Belém", ["Mosteiro dos Jerónimos", "Padrão dos Descobrimentos", "Lungo il Tago"], "L'1 gennaio i monumenti sono chiusi: li vediamo da fuori."],
+      ["feet", "Terza tappa", "Alfama", ["Miradouro de Santa Luzia", "Vicoli", "Sé"], "", "In Uber fino al miradouro, poi a piedi in discesa."],
+      ["glass", "Tappa finale", "Foto di gruppo e saluti", ["Praça do Comércio", "Davanti al Tago"]],
       ["bag", "Pomeriggio", "Tempo libero e partenze", ["Pranzo libero in centro", "Aeroporto", "Chi prolunga resta"]],
     ] },
 ];
@@ -1328,10 +1331,10 @@ show(Math.max(0, ["2026-12-30", "2026-12-31", "2027-01-01"].indexOf(todayKey)));
   ].map(([k, b, t]) => `<div class="tip2"><span class="ti">${ic(k)}</span><span><b>${b}</b>${t}</span></div>`).join("");
   const SC = [
     { n: "Il nostro piano", t: "Fado, cenone e piazza", s: "La serata del 31, tutti insieme.", cost: "Cenone non incluso", bg: "linear-gradient(135deg,#1C4E9A,#2F6FCF)", main: 1,
-      plan: [["18:00", "Spettacolo di Fado, circa un'ora (incluso)"], ["19:00", "Drink e aperitivo in centro"], ["21:00", "Cenone alla Taberna da Baixa"], ["23:30", "A piedi verso il Terreiro do Paço"], ["00:00", "Droni, fuochi sul Tago e brindisi"]],
+      plan: [["1", "Spettacolo di Fado a Casa Lundum (incluso)"], ["2", "Aperitivo con Ginjinha in Alfama"], ["3", "Cenone alla Taberna da Baixa"], ["4", "A piedi verso il Terreiro do Paço"], ["5", "Droni, fuochi sul Tago e brindisi"]],
       pro: ["Fado, cena e festa senza spostamenti lunghi", "Fuochi gratis sul fiume"], con: ["In piazza tanta folla e controlli", "In piedi al freddo: vestitevi caldi"] },
     { n: "Dopo la mezzanotte", t: "Festa fino all'alba", s: "Per chi vuole ballare fino al mattino.", cost: "Biglietti da 25 a 150 €", bg: "linear-gradient(135deg,#3A1D4A,#7A4FB0)",
-      plan: [["00:30", "Dalla piazza al Royal Palace, Pavilhão Carlos Lopes"], ["Dopo", "Festa al chiuso fino al mattino"]],
+      plan: [["1", "Dalla piazza al Royal Palace, Pavilhão Carlos Lopes"], ["2", "Festa al chiuso fino al mattino"]],
       pro: ["Al coperto, musica fino a tardi"], con: ["Biglietto da comprare prima", "Da organizzare per conto proprio"] },
   ];
   $("#scen").innerHTML = SC.map(c => `<article class="sc${c.main ? " main" : ""}"><div class="top" style="background:${c.bg}"><div class="sn">${c.n}</div><h3>${c.t}</h3><p>${c.s}</p><span class="cost">${c.cost}</span></div>
@@ -1390,8 +1393,8 @@ const li = a => a.map(x => `<li>${x}</li>`).join("");
 $("#cassa").innerHTML = li(["Trasporti locali, anche Uber e Bolt", "Van e guida per la mattina del 31", "Eventuale tassa di soggiorno", "Quota del coordinatore", "Attività decise insieme"]);
 $("#incl").innerHTML = [
   ["hotel", "2 notti in camera multipla", "Con bagno privato, ad uso esclusivo dei partecipanti.", "Notti del 30 e del 31"],
-  ["music", "Spettacolo di Fado", "Nel cuore di Lisbona: la musica che racconta la città.", "Giorno 2, ore 18"],
-  ["glass", "Aperitivo tipico con Ginjinha", "Il famoso liquore portoghese alla ciliegia, in un locale storico del centro. Lo organizza il coordinatore.", "Giorno 1, aperitivo"],
+  ["music", "Spettacolo di Fado", "Nel cuore di Lisbona: la musica che racconta la città.", "Giorno 2, prima di cena"],
+  ["glass", "Aperitivo tipico con Ginjinha", "Il famoso liquore portoghese alla ciliegia, in un locale storico del centro. Lo organizza il coordinatore.", "Giorno 2, dopo il Fado"],
   ["cake", "Degustazione di pastéis de nata", "Gli originali, alla pasticceria Pastéis de Belém. La organizza il coordinatore.", "Giorno 3, a Belém"],
   ["users", "Assistenza del coordinatore", "Davide è con voi dal primo all'ultimo giorno.", "Tutto il viaggio"],
   ["id", "Assicurazione medico-bagaglio", 'Copertura fino a 1.000 € in Italia, 30.000 € in Europa e 60.000 € nel mondo. <a href="https://www.weroad.it/legal/assicurazione-medico-bagaglio" target="_blank" rel="noopener">Condizioni su weroad.it</a>', "Tutto il viaggio"],
@@ -1435,7 +1438,7 @@ $("#faq").innerHTML = [
   ["feet", "Cosa metto in valigia?", "Sneakers, k-way, farmaci", "Sneakers comode con una suola che tiene (la calçada con l'umidità scivola), vestiti casual e comodi per il giorno, ombrello tascabile o k-way, i tuoi farmaci personali e qualcosa di elegante per il 31."],
   ["tram", "Come ci muoviamo in città?", "Uber, Bolt e mezzi", "Uber e Bolt sono comodi, veloci ed economici, di giorno e di notte: scarica le app prima di partire. Con i mezzi pubblici conviene la Lisboa Card, che include trasporti illimitati e l'ingresso gratuito in diverse attrazioni."],
   ["bag", "Zaino o trolley?", "Meglio lo zaino", "Lo zaino è il più comodo tra salite e scale. Vanno bene anche borsoni e trolley di misura moderata."],
-  ["spark", "Com'è la notte del 31?", "Piazza piena, fuochi sul Tago", "Fado alle 18, aperitivo, cenone alla Taberna da Baixa alle 21 e poi mezzanotte al Terreiro do Paço, con droni e fuochi sul Tago. Il programma completo è nella sezione Capodanno."],
+  ["spark", "Com'è la notte del 31?", "Piazza piena, fuochi sul Tago", "Fado, aperitivo con Ginjinha, cenone alla Taberna da Baixa e poi mezzanotte al Terreiro do Paço, con droni e fuochi sul Tago. Il programma completo è nella sezione Capodanno."],
   ["clock", "Che ore sono a Lisbona?", "Un'ora indietro", "Il Portogallo è un'ora indietro rispetto all'Italia: ricordalo per voli e ritrovi."],
   ["wallet", "Come verso la cassa comune?", "Bonifico, prima di partire", "80 € a testa con bonifico a Davide, qualche giorno prima della partenza. I dati per il bonifico arrivano in privato o nel gruppo WhatsApp."],
   ["wallet", "Contanti o carta?", "Euro, carte ovunque", "Si paga in euro e le carte Visa e Mastercard sono accettate quasi ovunque. Un po\' di contante fa comodo per le piccole spese. Le mance sono facoltative, di solito 5-10% al ristorante."],
