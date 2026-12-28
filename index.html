@@ -412,6 +412,10 @@ td{padding:11px 18px;border-top:1px solid var(--line)}
   <div class="air">
     <h3>Dall'aeroporto all'hotel</h3>
     <div class="air-g" id="air"></div>
+    <div class="inc" id="carta">
+      <div class="inc-h"><span class="mi" id="carta-i" style="background:var(--azul-s);color:var(--azul)"></span><div><h3>La carta per metro e tram 28</h3><p>Si chiama navegante ocasional: prendetela alle macchinette della metro in aeroporto.</p></div></div>
+      <div class="inc-g" id="carta-g"></div>
+    </div>
   </div>
 </section>
 
@@ -550,7 +554,7 @@ footer a.cta{box-shadow:none}
    DATI DA COMPILARE
    ===================================================================== */
 const START = new Date("2026-12-30T17:00:00+00:00");   // ritrovo ufficiale, ore 17 di Lisbona
-const HOTEL = { nome: "", indirizzo: "", checkin: "", maps: "" };
+const HOTEL = { nome: "Estrela de Arganil", indirizzo: "Avenida Almirante Reis 88, Lisbona", checkin: "Dalle 14:00", maps: "https://www.google.com/maps/search/?api=1&query=Estrela+de+Arganil+Avenida+Almirante+Reis+88+Lisboa" };
 
 // P(nome, età, WeRoad già fatti, arrivo, partenza)
 //   arrivo  = A(data, ora di atterraggio, volo, città di partenza, altri sulla stessa prenotazione, aeroporto: "LIS" o "OPO")
@@ -1383,10 +1387,21 @@ $("#hotel").innerHTML = `<span class="hi">${ic("hotel")}</span>
 
 /* ---------- Dall'aeroporto ---------- */
 $("#air").innerHTML = [
-  ["tram", "Metro", "Linea rossa dall'aeroporto, cambio ad Alameda e linea verde fino a Intendente, Rossio o Baixa-Chiado, le fermate più centrali.", "1,50 €, anche contactless"],
+  ["tram", "Metro", "Linea rossa (direzione São Sebastião) fino ad Alameda, poi linea verde (direzione Cais do Sodré) fino ad Anjos, la seconda fermata. Da lì circa 5 minuti a piedi, in tutto circa mezz'ora.", "1,72 € con la carta navegante"],
   ["pin", "Uber o Bolt", "Il punto di ritiro non è davanti agli arrivi ma in un parcheggio lì vicino: seguite i cartelli all'uscita.", "Circa 16–18 €"],
   ["plane", "Taxi", "Li trovate subito fuori dagli arrivi. Costano poco più di Uber e Bolt, comodi se arrivate in più persone.", "Circa 20–25 €"],
 ].map(([k, t, d, c]) => `<div class="ac"><span class="ai">${ic(k)}</span><b>${t}</b><p>${d}</p><span class="tag t-azul">${c}</span></div>`).join("");
+
+/* ---------- Carta navegante (tariffe 2026) ---------- */
+$("#carta-i").innerHTML = ic("tram");
+$("#carta-g").innerHTML = [
+  ["id", "Una carta a testa", "Costa 0,50 €, vale un anno e si ricarica quando volete.", "0,50 €"],
+  ["bag", "Caricate 10 € in modalità Zapping", "Il credito si scala da solo a ogni corsa, in metro e sul tram.", "Consigliato"],
+  ["pin", "Una corsa in metro", "1,72 € con la carta, 1,92 € pagando ai tornelli con la carta di credito.", "1,72 € invece di 1,92 €"],
+  ["tram", "Il tram 28 del 30", "Lo prendiamo tutti insieme: tenete la carta a portata di mano.", "1,72 € invece di 3,30 € a bordo"],
+  ["bulb", "Quanto si risparmia", "Andata e ritorno dall'aeroporto più il tram 28, carta compresa.", "5,66 € invece di 7,14 €"],
+  ["cal", "Restate qualche giorno in più?", "Conviene ancora di più: si risparmia a ogni corsa.", "Per chi prolunga"],
+].map(([k, t, d, w]) => `<div class="it"><span class="ii">${ic(k)}</span><div><b>${t}</b><p>${d}</p><span class="tag t-azul">${w}</span></div></div>`).join("");
 
 /* ---------- Soldi ---------- */
 const li = a => a.map(x => `<li>${x}</li>`).join("");
@@ -1436,7 +1451,7 @@ $("#ext").innerHTML = [["Lisbona", "var(--azul)", "Restano in città"], ["Porto"
 $("#faq").innerHTML = [
   ["sun", "Che tempo farà?", "Mite ma umido", "Fine dicembre a Lisbona è mite di giorno e fresco la sera, con possibile pioggia. Vestiti a strati, porta una giacca impermeabile e un'uscita elegante per il 31."],
   ["feet", "Cosa metto in valigia?", "Sneakers, k-way, farmaci", "Sneakers comode con una suola che tiene (la calçada con l'umidità scivola), vestiti casual e comodi per il giorno, ombrello tascabile o k-way, i tuoi farmaci personali e qualcosa di elegante per il 31."],
-  ["tram", "Come ci muoviamo in città?", "Uber, Bolt e mezzi", "Uber e Bolt sono comodi, veloci ed economici, di giorno e di notte: scarica le app prima di partire. Con i mezzi pubblici conviene la Lisboa Card, che include trasporti illimitati e l'ingresso gratuito in diverse attrazioni."],
+  ["tram", "Come ci muoviamo in città?", "Uber, Bolt e mezzi", "Uber e Bolt sono comodi, veloci ed economici, di giorno e di notte: scarica le app prima di partire. Per metro e tram usiamo la carta navegante ocasional, spiegata in Arrivi e partenze. La Lisboa Card ha senso se resti e vuoi visitare più monumenti: include trasporti illimitati e l'ingresso gratuito in diverse attrazioni."],
   ["bag", "Zaino o trolley?", "Meglio lo zaino", "Lo zaino è il più comodo tra salite e scale. Vanno bene anche borsoni e trolley di misura moderata."],
   ["spark", "Com'è la notte del 31?", "Piazza piena, fuochi sul Tago", "Fado, aperitivo con Ginjinha, cenone alla Taberna da Baixa e poi mezzanotte al Terreiro do Paço, con droni e fuochi sul Tago. Il programma completo è nella sezione Capodanno."],
   ["clock", "Che ore sono a Lisbona?", "Un'ora indietro", "Il Portogallo è un'ora indietro rispetto all'Italia: ricordalo per voli e ritrovi."],
