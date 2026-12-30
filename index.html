@@ -65,7 +65,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;touch-action:ma
       Lisbona Weekend
     </a>
     <nav class="links" aria-label="Sezioni">
-      <a href="#itinerario">Itinerario</a><a href="#capodanno">Capodanno</a><a href="#gruppo">Il gruppo</a><a href="#arrivi">Arrivi</a><a href="#soldi">Cassa comune</a><a href="#dopo">Dopo l'1</a><a href="#info">Da sapere</a>
+      <a href="#itinerario">Itinerario</a><a href="#capodanno">Capodanno</a><a href="#gruppo">Il gruppo</a><a href="#camere">Camere</a><a href="#arrivi">Arrivi</a><a href="#soldi">Cassa comune</a><a href="#dopo">Dopo l'1</a><a href="#info">Da sapere</a>
     </nav>
   </div>
 </header>
@@ -361,6 +361,20 @@ td{padding:11px 18px;border-top:1px solid var(--line)}
   <div class="head"><div><div class="kick">Chi parte</div><h2>Il gruppo</h2><p>Sedici persone, tante prime volte e qualche veterano. Ecco con chi brinderai a mezzanotte.</p></div></div>
   <div class="stats" id="stats"></div>
   <div class="crew" id="crew"></div>
+</section>
+
+<style>
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.room{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.room .tag{margin-bottom:14px}
+.room ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.room li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;line-height:1.25}
+.room li i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13.5px;background:var(--azul-s);color:var(--azul)}
+@media (max-width:640px){.rooms{grid-template-columns:minmax(0,1fr);gap:10px}.room{padding:18px}}
+</style>
+<section class="s wrap" id="camere">
+  <div class="head"><div><div class="kick">Notti del 30 e del 31</div><h2>Le camere</h2><p>Cinque doppie con letti singoli e due triple, tutte con bagno privato. Il numero della camera ve lo dà la reception al check-in, dalle 14:00.</p></div></div>
+  <div class="rooms" id="rooms"></div>
 </section>
 
 <!-- ================= ARRIVI ================= -->
@@ -1379,6 +1393,18 @@ show(Math.max(0, ["2026-12-30", "2026-12-31", "2027-01-01"].indexOf(todayKey)));
   document.querySelectorAll(".btabs button").forEach(b => b.onclick = () => board(b.dataset.m));
   board("arr");
 }
+
+/* ---------- Camere: una riga per camera ---------- */
+const ROOMS = [
+  ["Rebecca Pierotto", "Chiara Stefani", "Martina Brambilla"],
+  ["Francesca Previdi", "Sofia Caterini", "Kristiana Toma"],
+  ["Giulia Mattiolo", "Antonia Palermo"],
+  ["Rocco Martella", "Angelo D'Aviero Di Lisio"],
+  ["Francesco Franco", "Giorgio Perrone"],
+  ["Stefano Delli Noci", "Pierluca Schiavoni"],
+  ["Davide Janiri", "Alessandro Cicchelli"],
+];
+$("#rooms").innerHTML = ROOMS.map(g => `<article class="room"><span class="tag ${g.length === 3 ? "t-tram" : "t-azul"}">${g.length === 3 ? "Tripla" : "Doppia"}</span><ul>${g.map(n => `<li><i aria-hidden="true">${esc(ini(n))}</i><span>${esc(n)}</span></li>`).join("")}</ul></article>`).join("");
 
 $("#hotel").innerHTML = `<span class="hi">${ic("hotel")}</span>
   <div><h3>${esc(HOTEL.nome || "Il nostro hotel")}</h3><p>Camere multiple con bagno privato, condivise con altri del gruppo.${HOTEL.nome ? "" : " Nome e indirizzo arrivano 3-5 giorni prima della partenza."}</p></div>
