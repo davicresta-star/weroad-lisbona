@@ -1404,7 +1404,7 @@ const ROOMS = [
   ["Stefano Delli Noci", "Pierluca Schiavoni"],
   ["Davide Janiri", "Alessandro Cicchelli"],
 ];
-$("#rooms").innerHTML = ROOMS.map(g => `<article class="room"><span class="tag ${g.length === 3 ? "t-tram" : "t-azul"}">${g.length === 3 ? "Tripla" : "Doppia"}</span><ul>${g.map(n => `<li><i aria-hidden="true">${esc(ini(n))}</i><span>${esc(n)}</span></li>`).join("")}</ul></article>`).join("");
+$("#rooms").innerHTML = ROOMS.map(g => `<article class="room"><span class="tag ${g.length === 3 ? "t-tram" : "t-azul"}">${g.length === 3 ? "Tripla" : "Doppia"}</span><ul>${g.map(n => `<li><i aria-hidden="true">${esc(n.split(" ").slice(0, 2).map(w => w[0]).join(""))}</i><span>${esc(n)}</span></li>`).join("")}</ul></article>`).join("");
 
 $("#hotel").innerHTML = `<span class="hi">${ic("hotel")}</span>
   <div><h3>${esc(HOTEL.nome || "Il nostro hotel")}</h3><p>Camere multiple con bagno privato, condivise con altri del gruppo.${HOTEL.nome ? "" : " Nome e indirizzo arrivano 3-5 giorni prima della partenza."}</p></div>
